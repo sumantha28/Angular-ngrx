@@ -3,16 +3,19 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
-import { Home } from './home/home';
+import { Header } from './header/header';
+import { StoreModule } from '@ngrx/store';
+import { counterReducer } from './counter-ngrx/store/counter.reducer';
 
 @NgModule({
   declarations: [
     App,
-    Home
+    Header
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    StoreModule.forRoot({ counter: counterReducer })
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
